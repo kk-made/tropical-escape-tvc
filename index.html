@@ -165,11 +165,10 @@
         id="player"
         src="./tvc.mp4"
         poster="./poster.jpg"
-        controls
         playsinline
         webkit-playsinline
         x5-playsinline
-        preload="auto"
+        preload="metadata"
       ></video>
       <div class="play-layer" id="playLayer" aria-label="播放视频">
         <div class="play-btn">
@@ -192,6 +191,7 @@
       layer.addEventListener('click', function () {
         if (v.ended) v.currentTime = 0;
         v.muted = false;
+        v.controls = true;
         var p = v.play();
         if (p && typeof p.catch === 'function') {
           p.catch(function () {});
@@ -199,10 +199,12 @@
       });
 
       v.addEventListener('play', function () {
+        v.controls = true;
         layer.classList.add('hidden');
       });
 
       v.addEventListener('ended', function () {
+        v.controls = false;
         layer.classList.remove('hidden');
       });
     })();
