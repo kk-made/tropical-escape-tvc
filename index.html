@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>青春方程式 · 热带出逃计划 — 15s 商业 TVC 成片展映 | 周萧康作品集</title>
+  <meta name="description" content="周萧康 2026 个人设计作品集 · 第 05 章《青春方程式 100% NFC 菠萝汁 · 热带出逃计划》15 秒商业广告 TVC 成片在线展映。" />
+  <style>
+    :root {
+      --bg: #07080A;
+      --panel: #101216;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-hi: rgba(255, 230, 97, 0.45);
+      --sun: #FFE661;
+      --gold: #E5B930;
+      --leaf: #76B87A;
+      --text: #F5F4EF;
+      --muted: rgba(245, 244, 239, 0.56);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Subtle warm ambient studio glow behind the screen */
+    body::before {
+      content: "";
+      position: fixed;
+      top: -18vh;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(960px, 120vw);
+      height: 55vh;
+      background: radial-gradient(ellipse at center, rgba(255, 230, 97, 0.085) 0%, rgba(118, 184, 122, 0.03) 45%, transparent 75%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 20px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Top Minimal Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.20em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .brand-id .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sun);
+      box-shadow: 0 0 10px rgba(255, 230, 97, 0.7);
+      flex-shrink: 0;
+    }
+
+    .brand-id strong {
+      color: var(--text);
+    }
+
+    .quality-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 4px;
+    }
+
+    .q-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 5px 10px;
+      border-radius: 2px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+
+    .q-btn.active {
+      background: var(--sun);
+      color: #111315;
+    }
+
+    /* Main Cinema Stage */
+    .stage-card {
+      position: relative;
+      width: 100%;
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
+      overflow: hidden;
+    }
+
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #050608;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #000000;
+      object-fit: contain;
+    }
+
+    /* Big One-Tap Play Overlay */
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: radial-gradient(circle at center, rgba(7, 8, 10, 0.22) 0%, rgba(7, 8, 10, 0.56) 100%);
+      cursor: pointer;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .play-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .play-circle {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: rgba(255, 230, 97, 0.94);
+      color: #101215;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), 0 0 0 10px rgba(255, 230, 97, 0.16);
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .play-overlay:hover .play-circle {
+      transform: scale(1.07);
+    }
+
+    .play-circle svg {
+      width: 26px;
+      height: 26px;
+      margin-left: 3px;
+      fill: currentColor;
+    }
+
+    .play-caption {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: #FFFFFF;
+      background: rgba(10, 12, 15, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 6px 15px;
+      border-radius: 999px;
+    }
+
+    /* Title & Credits Strip */
+    .film-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      padding: 6px 2px 2px;
+      flex-wrap: wrap;
+    }
+
+    .title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--leaf);
+      text-transform: uppercase;
+    }
+
+    .kicker .badge {
+      background: var(--sun);
+      color: #141815;
+      padding: 2px 8px;
+      letter-spacing: 0.10em;
+      font-size: 10px;
+    }
+
+    h1 {
+      font-size: clamp(22px, 3.6vw, 32px);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      line-height: 1.25;
+      color: #FFFFFF;
+    }
+
+    .specs-group {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .spec {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .spec .k {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.20em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .spec .v {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.04em;
+    }
+
+    /* 6-Shot Interactive Chapter Scrubber */
+    .shots-section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .shots-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.20em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .shots-head span.hi {
+      color: var(--sun);
+    }
+
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+
+    .shot-btn {
+      background: #16191F;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 2px solid transparent;
+      padding: 0;
+      text-align: left;
+      color: inherit;
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+      font-family: inherit;
+    }
+
+    .shot-btn:hover {
+      border-color: rgba(255, 230, 97, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .shot-btn.active {
+      border-color: rgba(255, 230, 97, 0.45);
+      border-top-color: var(--sun);
+      background: #1D201B;
+    }
+
+    .shot-btn img {
+      width: 100%;
+      aspect-ratio: 2.39 / 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    .shot-info {
+      padding: 7px 8px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .shot-tc {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--sun);
+    }
+
+    .shot-nm {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Footer */
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      flex-wrap: wrap;
+    }
+
+    .foot a {
+      color: var(--sun);
+      text-decoration: none;
+    }
+
+    @media (max-width: 820px) {
+      .wrap { padding: 14px 14px 32px; gap: 14px; }
+      .shots-grid { grid-template-columns: repeat(3, 1fr); }
+      .play-circle { width: 62px; height: 62px; }
+    }
+
+    @media (max-width: 480px) {
+      .shots-grid { grid-template-columns: repeat(2, 1fr); }
+      .specs-group { gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div class="brand-id">
+        <span class="dot"></span>
+        <span><strong>ZHOU XIAOKANG</strong> // 2026 PORTFOLIO · CH.05</span>
+      </div>
+      <div class="quality-bar" role="group" aria-label="画质切换">
+        <button class="q-btn active" id="btnFast" type="button">极速高清 1080P</button>
+        <button class="q-btn" id="btnMaster" type="button">原画母带 HQ</button>
+      </div>
+    </header>
+
+    <section class="stage-card">
+      <div class="video-box">
+        <video
+          id="tvcPlayer"
+          src="./tvc_1080p_fast.mp4"
+          poster="./poster.jpg"
+          controls
+          playsinline
+          webkit-playsinline
+          x5-playsinline
+          preload="auto"
+        ></video>
+        <div class="play-overlay" id="playOverlay">
+          <div class="play-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>
+          </div>
+          <span class="play-caption" id="playCaption">点击播放 15s 商业 TVC 成片（含配乐）</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="film-meta">
+      <div class="title-group">
+        <div class="kicker">
+          <span class="badge">青春 √ 方程式</span>
+          <span>100% NFC 鲜榨菠萝汁 · 商业广告成片</span>
+        </div>
+        <h1>热带出逃计划 · 15s Commercial TVC</h1>
+      </div>
+
+      <div class="specs-group">
+        <div class="spec"><span class="k">FORMAT</span><span class="v">1080P · 2.39:1 宽银幕</span></div>
+        <div class="spec"><span class="k">DURATION</span><span class="v">15.0s · 6 镜剪辑</span></div>
+        <div class="spec"><span class="k">DIRECTION</span><span class="v">周萧康 Zhou Xiaokang</span></div>
+      </div>
+    </section>
+
+    <section class="shots-section">
+      <div class="shots-head">
+        <span><span class="hi">06 SHOTS</span> · 点击分镜可跳转对应画面</span>
+        <span id="tcReadout">00:00.0 / 00:15.0</span>
+      </div>
+      <div class="shots-grid" id="shotsGrid">
+        <button class="shot-btn active" type="button" data-start="0.00" data-end="2.00">
+          <img src="./thumbs/shot_01.jpg" alt="SHOT 01 都市热浪" />
+          <div class="shot-info"><span class="shot-tc">01 · 00:00</span><span class="shot-nm">都市热浪</span></div>
+        </button>
+        <button class="shot-btn" type="button" data-start="2.00" data-end="3.50">
+          <img src="./thumbs/shot_02.jpg" alt="SHOT 02 拧开瞬间" />
+          <div class="shot-info"><span class="shot-tc">02 · 00:02</span><span class="shot-nm">拧开瞬间</span></div>
+        </button>
+        <button class="shot-btn" type="button" data-start="3.50" data-end="6.00">
+          <img src="./thumbs/shot_03.jpg" alt="SHOT 03 鲜榨爆汁" />
+          <div class="shot-info"><span class="shot-tc">03 · 00:03.5</span><span class="shot-nm">鲜榨爆汁</span></div>
+        </button>
+        <button class="shot-btn" type="button" data-start="6.00" data-end="9.50">
+          <img src="./thumbs/shot_04.jpg" alt="SHOT 04 热带出逃" />
+          <div class="shot-info"><span class="shot-tc">04 · 00:06</span><span class="shot-nm">热带出逃</span></div>
+        </button>
+        <button class="shot-btn" type="button" data-start="9.50" data-end="11.75">
+          <img src="./thumbs/shot_05.jpg" alt="SHOT 05 光影特写" />
+          <div class="shot-info"><span class="shot-tc">05 · 00:09.5</span><span class="shot-nm">光影特写</span></div>
+        </button>
+        <button class="shot-btn" type="button" data-start="11.75" data-end="15.05">
+          <img src="./thumbs/shot_06.jpg" alt="SHOT 06 双瓶定格" />
+          <div class="shot-info"><span class="shot-tc">06 · 00:11.8</span><span class="shot-nm">双瓶落版</span></div>
+        </button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>周萧康 · 视觉传达设计（品牌包装 × 商业 AIGC × 独立数字产品）</span>
+      <span>TEL 188-0718-2425 &nbsp;·&nbsp; <a href="./tvc_1080p_master.mp4" download="青春方程式_热带出逃计划_15s商业TVC_终版.mp4">下载 1080P 原片 MP4</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var player = document.getElementById('tvcPlayer');
+      var overlay = document.getElementById('playOverlay');
+      var caption = document.getElementById('playCaption');
+      var btnFast = document.getElementById('btnFast');
+      var btnMaster = document.getElementById('btnMaster');
+      var tcReadout = document.getElementById('tcReadout');
+      var shotBtns = Array.prototype.slice.call(document.querySelectorAll('.shot-btn'));
+
+      overlay.addEventListener('click', function () {
+        player.muted = false;
+        if (player.ended) player.currentTime = 0;
+        var p = player.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(function () {
+            player.controls = true;
+          });
+        }
+      });
+
+      player.addEventListener('play', function () {
+        overlay.classList.add('hidden');
+      });
+
+      player.addEventListener('ended', function () {
+        caption.textContent = '重播 15s 商业 TVC 成片';
+        overlay.classList.remove('hidden');
+      });
+
+      function switchSource(src, activeBtn, otherBtn) {
+        if (activeBtn.classList.contains('active')) return;
+        var t = player.currentTime || 0;
+        var wasPaused = player.paused;
+        activeBtn.classList.add('active');
+        otherBtn.classList.remove('active');
+        player.src = src;
+        player.load();
+        player.addEventListener('loadedmetadata', function onMeta() {
+          player.removeEventListener('loadedmetadata', onMeta);
+          player.currentTime = Math.min(t, player.duration || t);
+          if (!wasPaused) player.play();
+        });
+      }
+
+      btnFast.addEventListener('click', function () {
+        switchSource('./tvc_1080p_fast.mp4', btnFast, btnMaster);
+      });
+      btnMaster.addEventListener('click', function () {
+        switchSource('./tvc_1080p_master.mp4', btnMaster, btnFast);
+      });
+
+      shotBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var s = parseFloat(btn.getAttribute('data-start')) || 0;
+          player.currentTime = s;
+          player.muted = false;
+          player.play();
+        });
+      });
+
+      player.addEventListener('timeupdate', function () {
+        var t = player.currentTime || 0;
+        var ts = t < 10 ? '0' + t.toFixed(1) : t.toFixed(1);
+        tcReadout.textContent = '00:' + ts + ' / 00:15.0';
+        shotBtns.forEach(function (btn) {
+          var s = parseFloat(btn.getAttribute('data-start'));
+          var e = parseFloat(btn.getAttribute('data-end'));
+          if (t >= s && t < e) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
